@@ -66,7 +66,7 @@ export const roles: Role[] = [
       'Have you tested games or reported bugs before? Tell us about it.',
       'Describe a bug you have seen in any game, written as a report to us.',
     ],
-    open: true,
+    open: false,
     closesAt: '2026-11-15T23:59:59+01:00',
   },
   {
