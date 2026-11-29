@@ -84,7 +84,7 @@ export const roles: Role[] = [
       'Which tools do you model, sculpt and texture in?',
       'What past experience do you have? Studios, commissions and personal projects all count.',
     ],
-    open: true,
+    open: false,
   },
 ]
 
