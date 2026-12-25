@@ -1,0 +1,168 @@
+:root {
+  --ground: #061a22;
+  --deep: #041218;
+  --surface: #0c2530;
+  --line: #1c4252;
+  --edge: #55879b;
+  --text: #e9f7fb;
+  --muted: #9dc0ce;
+  --cyan: #5fd9e8;
+  --danger: #ff9a92;
+
+  --wide: 125%;
+  --measure: 84rem;
+  --gutter: 1.25rem;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 48rem) { :root { --gutter: 3rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--ground);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { flex: 1 0 auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+section[id] { scroll-margin-top: 4rem; }
+
+::selection { background: var(--cyan); color: var(--deep); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+.shell { width: 100%; max-width: var(--measure); margin-inline: auto; padding-inline: var(--gutter); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* type: one family. Size, weight and width do all the work. */
+.display, .heading {
+  font-stretch: var(--wide);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.display { font-size: clamp(2.15rem, 6.3vw, 6.75rem); line-height: 0.98; }
+.heading { font-size: clamp(1.85rem, 4.2vw, 4rem); line-height: 1.04; }
+
+.lede { max-width: 46ch; color: var(--muted); font-size: 1.125rem; }
+
+.section { padding-block: clamp(5rem, 11vw, 10rem); }
+.section-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+
+.section-head-split {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.tag { color: var(--cyan); font-weight: 650; }
+
+/* actions. The main one ends in the same 45 degree point as the mark. The
+   shape is a pseudo-element, so the focus ring is not clipped with it. */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+.action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.action-spear {
+  --tip: 1.625rem;
+  isolation: isolate;
+  min-height: 3.25rem;
+  padding: 0 calc(var(--tip) + 0.9rem) 0 1.5rem;
+  color: var(--deep);
+}
+
+.action-spear::before,
+.action-spear::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cyan);
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  transition: transform 0.45s var(--out);
+}
+
+/* The second chevron slides out from behind the button. */
+.action-spear::after {
+  z-index: -2;
+  left: auto;
+  width: calc(var(--tip) + 0.7rem);
+  clip-path: polygon(0 0, 0.7rem 0, 100% 50%, 0.7rem 100%, 0 100%, var(--tip) 50%);
+}
+
+.action-spear:hover::after { transform: translateX(1.1rem); }
+.action-spear:active::before { transform: translateX(3px); }
+.action:disabled { cursor: default; opacity: 0.6; }
+
+.action-line { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat; transition: background-size 0.45s var(--out), color 0.2s; }
+.action-line:hover { color: var(--cyan); background-size: 0 2px; background-position-x: 100%; }
+
+/* header */
+.hd {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  transition: background-color 0.3s, backdrop-filter 0.3s;
+}
+
+.hd.is-solid { background: rgb(6 26 34 / 0.82); backdrop-filter: blur(14px); }
+.hd-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.hd-brand { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 700; font-stretch: 110%; }
+.hd-nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); font-size: 0.9688rem; font-weight: 550; }
+.hd-nav a { display: flex; align-items: center; min-height: 2.75rem; transition: color 0.2s; }
+.hd-nav a:hover, .hd-nav a[aria-current] { color: var(--cyan); }
+@media (max-width: 34rem) { .hd-brand span { display: none; } }
+
+/* footer */
+.ft { padding-block: 2.25rem; background: var(--deep); }
+.ft-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.ft-brand { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); }
+.ft-brand img { opacity: 0.7; }
+.social { display: flex; margin-right: -0.75rem; color: var(--muted); }
+.social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; transition: color 0.2s; }
+.social a:hover { color: var(--cyan); }
+.social svg { width: 1.25rem; height: 1.25rem; }
+
+/* moving between pages: a cover image travels, everything else cuts. */
+::view-transition-group(.morph) { animation-duration: 0.5s; animation-timing-function: var(--out); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
