@@ -1,11 +1,10 @@
 'use client'
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { site } from '@/content/site'
 import { openRoleBySlug } from '@/content/roles'
 import { ANSWER_MAX_LENGTH, DISCORD_MAX_LENGTH, ROBLOX_MAX_LENGTH } from '@/lib/contact-schema'
-import { ScrollReveal } from '@/components/scroll-reveal'
 
 type Status = 'idle' | 'sending' | 'sent'
 
@@ -90,8 +89,6 @@ function ContactFormInner() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      {error && <p className="form-error" role="alert">{error}</p>}
-
       {/* One spare character on each cap leaves room for a leading @, which the server strips. */}
       <div className="pair">
         <div className="field">
@@ -151,7 +148,10 @@ function ContactFormInner() {
         <input id="c-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
-      <button className="button" type="submit" disabled={status === 'sending'}>
+      {/* Beside the button, so it is in view after submitting a long form. */}
+      {error && <p className="form-error" role="alert">{error}</p>}
+
+      <button className="action action-spear" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending' : applying ? 'Send application' : 'Send message'}
       </button>
     </form>
@@ -161,30 +161,17 @@ function ContactFormInner() {
 export function ContactSection() {
   return (
     <section className="section" id="contact">
-      <div className="shell">
-        <ScrollReveal>
-          <div className="section-head">
-            <h2>Contact</h2>
-            <p className="lede">Questions, partnerships, or press. We read everything.</p>
-          </div>
-          <div className="contact-grid">
-            <div className="card contact-card">
-              <Suspense fallback={<p className="lede">Loading the form.</p>}>
-                <ContactFormInner />
-              </Suspense>
-            </div>
-            <aside className="card contact-aside">
-              <h3>Prefer Discord?</h3>
-              <p>
-                Most of our conversations happen there. Jump in and say hello, or send this form
-                and it reaches the same place.
-              </p>
-              <a className="button" href={site.discordUrl} target="_blank" rel="noreferrer noopener">
-                Join the Discord
-              </a>
-            </aside>
-          </div>
-        </ScrollReveal>
+      <div className="shell contact-grid">
+        <div className="contact-intro">
+          <h2 className="heading">Contact</h2>
+          <p className="lede">Questions, partnerships, or press. We read everything.</p>
+          <p className="lede">
+            Looking to work with us? Any open roles are on the <Link href="/careers">careers page</Link>.
+          </p>
+        </div>
+        <Suspense fallback={<p className="lede">Loading the form.</p>}>
+          <ContactFormInner />
+        </Suspense>
       </div>
     </section>
   )
