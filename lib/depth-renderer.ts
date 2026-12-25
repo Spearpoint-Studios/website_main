@@ -105,6 +105,8 @@ void main() {
     float bright = smoothstep(0.45, 0.95, max(colour.r, max(colour.g, colour.b)));
     float flicker = noise(vec2(floor(uv.x * 9.0) * 5.1, time * 0.7));
     colour *= 1.35 + bright * (flicker - 0.5) * 0.45;
+    // Scale back rather than clip, so a yellow lamp stays yellow.
+    colour /= max(1.0, max(colour.r, max(colour.g, colour.b)));
   }
 
   gl_FragColor = vec4(colour, 1.0);
