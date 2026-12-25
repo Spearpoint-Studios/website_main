@@ -1,10 +1,11 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ViewTransition } from 'react'
 import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { allPosts, postBySlug } from '@/content/posts'
 import { formatPostDate } from '@/lib/post-date'
+import { Action } from '@/components/action'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -47,37 +48,32 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="shell post-page">
+      <main className="shell page post-page">
         <article>
-          <header className="post-head">
-            <p className="eyebrow">{meta.tag}</p>
-            <h1 className="post-title">{meta.title}</h1>
-            <time className="post-date" dateTime={meta.date}>
-              {formatPostDate(meta.date)}
-            </time>
+          <header className="page-head">
+            <div className="post-row-when">
+              <span className="tag">{meta.tag}</span>
+              <time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
+            </div>
+            <h1 className="heading">{meta.title}</h1>
             {meta.countdown ? (
-              <p className="post-timer-link">
-                <Link className="button-link" href={`/blog/${meta.slug}/timer`}>
-                  Open the countdown
-                  <span aria-hidden="true" className="button-link-chevron">
-                    &rsaquo;
-                  </span>
-                </Link>
-              </p>
+              <Action href={`/blog/${meta.slug}/timer`}>Open the countdown</Action>
             ) : null}
           </header>
 
           {meta.cover ? (
-            <figure className="showcase post-cover">
-              <Image
-                src={meta.cover.src}
-                alt={meta.cover.alt}
-                width={1920}
-                height={1080}
-                sizes="(min-width: 56rem) 832px, 100vw"
-                priority
-              />
-            </figure>
+            <ViewTransition name={`cover-${meta.slug}`} share="morph" default="none">
+              <div className="post-cover">
+                <Image
+                  src={meta.cover.src}
+                  alt={meta.cover.alt}
+                  width={1920}
+                  height={1080}
+                  sizes="(min-width: 72rem) 68rem, 100vw"
+                  priority
+                />
+              </div>
+            </ViewTransition>
           ) : null}
 
           <div className="prose">
@@ -86,12 +82,7 @@ export default async function PostPage({ params }: PostPageProps) {
         </article>
 
         <div className="post-foot">
-          <Link className="button-link" href="/blog">
-            All posts
-            <span aria-hidden="true" className="button-link-chevron">
-              &rsaquo;
-            </span>
-          </Link>
+          <Action href="/blog">All posts</Action>
         </div>
       </main>
       <SiteFooter />

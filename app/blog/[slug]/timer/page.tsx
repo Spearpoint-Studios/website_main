@@ -1,9 +1,8 @@
-import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { allPosts, postBySlug } from '@/content/posts'
+import { Action } from '@/components/action'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { Countdown } from '@/components/countdown'
@@ -52,34 +51,13 @@ export default async function TimerPage({ params }: TimerPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="shell post-page timer-page">
-        <header className="post-head">
-          <p className="eyebrow">Countdown</p>
-          <h1 className="post-title">{meta.title}</h1>
+      <main className="shell page">
+        <header className="page-head">
+          <h1 className="heading">{meta.title}</h1>
         </header>
-
-        {meta.cover ? (
-          <figure className="showcase post-cover">
-            <Image
-              src={meta.cover.src}
-              alt={meta.cover.alt}
-              width={1920}
-              height={1080}
-              sizes="(min-width: 56rem) 832px, 100vw"
-              priority
-            />
-          </figure>
-        ) : null}
-
         <Countdown at={countdown.at} label={countdown.label} />
-
-        <div className="post-foot">
-          <Link className="button-link" href={`/blog/${meta.slug}`}>
-            Read the announcement
-            <span aria-hidden="true" className="button-link-chevron">
-              &rsaquo;
-            </span>
-          </Link>
+        <div className="actions timer-foot">
+          <Action href={`/blog/${meta.slug}`}>Read the announcement</Action>
         </div>
       </main>
       <SiteFooter />

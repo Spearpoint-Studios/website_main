@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="ft">
       <div className="shell ft-in">
         <div className="ft-brand">
-          <Image src="/brand/mark.png" alt="" width={16} height={16} />
+          <Image src="/brand/mark.png" alt="" width={20} height={20} />
           <span>{site.name}</span>
         </div>
         <SocialLinks />

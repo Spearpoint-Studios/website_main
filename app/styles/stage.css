@@ -1,0 +1,113 @@
+.scene, .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { overflow: hidden; background: var(--deep); }
+.scene-image { object-fit: cover; }
+.scene-canvas { opacity: 0; transition: opacity 0.6s; }
+.scene-canvas.is-ready { opacity: 1; }
+
+/* By default the three scenes are ordinary full-height sections. */
+.stage { position: relative; }
+.stage-anchor { position: absolute; top: 100svh; }
+.panel { position: relative; height: 100svh; min-height: 34rem; }
+.panel-body { position: absolute; inset: 0; }
+
+.panel-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--ground) 0%, rgb(6 26 34 / 0.86) 24%, rgb(6 26 34 / 0.45) 48%, transparent 70%),
+    linear-gradient(180deg, rgb(6 26 34 / 0.6), transparent 9rem);
+}
+
+.panel-copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding-bottom: clamp(3rem, 7vh, 5.5rem);
+}
+
+.stage-lede { max-width: 44ch; margin: 1.4rem 0 1.75rem; font-size: clamp(1.0625rem, 1.4vw, 1.3rem); line-height: 1.5; }
+.motion-toggle { display: none; }
+
+/* Wide screens: headline on the left, the rest beside it, so the copy stays
+   low and the scene stays visible. */
+@media (min-width: 72rem) {
+  .panel-copy > div { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr); gap: 0.5rem 4rem; align-items: end; padding-right: 2.5rem; }
+  .panel-copy .display { grid-row: 1 / 3; font-size: clamp(3.9rem, 5.35vw, 4.8rem); }
+  .stage-lede { margin: 0 0 1rem; align-self: end; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* 260svh of scrolling on one pinned screen. The timings in
+     lib/scene-math.ts and lib/stage.ts are in these same screens. */
+  .stage { height: 360svh; }
+  .stage-anchor { top: 145svh; }
+  .stage-pin { --wipe-1: 0; --wipe-2: 0; --lift: 0; position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .panel { position: absolute; inset: 0; height: auto; min-height: 0; pointer-events: none; }
+  .panel-body { pointer-events: auto; }
+
+  .panel-1 { --wipe: var(--wipe-1); }
+  .panel-2 { --wipe: var(--wipe-2); }
+
+  /* The wipe has the outline of the mark: a point at 45 degrees, followed
+     across the screen by the scene, with one thin chevron ahead of it. */
+  .panel-1, .panel-2 {
+    --half: 50svh;
+    --gap: 2.2svh;
+    --band: 7svh;
+    --tip: calc(var(--wipe) * (100% + var(--half) + var(--band)) - var(--band));
+    --shoulder: calc(var(--tip) - var(--half));
+  }
+
+  .panel-1 .panel-body, .panel-2 .panel-body {
+    clip-path: polygon(-60svh 0, var(--shoulder) 0, var(--tip) 50%, var(--shoulder) 100%, -60svh 100%);
+  }
+
+  .panel-edge {
+    position: absolute;
+    inset: 0;
+    background: var(--cyan);
+    clip-path: polygon(
+      calc(var(--shoulder) + var(--gap)) 0,
+      calc(var(--shoulder) + var(--band)) 0,
+      calc(var(--tip) + var(--band)) 50%,
+      calc(var(--shoulder) + var(--band)) 100%,
+      calc(var(--shoulder) + var(--gap)) 100%,
+      calc(var(--tip) + var(--gap)) 50%
+    );
+  }
+
+  .opening { transform: translateY(calc(var(--lift) * -9svh)); }
+
+  /* On load the first scene opens with the same shape, then the headline
+     rises into place. */
+  .panel-0 .panel-body { animation: open 1.3s var(--out) both; }
+  .opening .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .opening .line > span { display: block; animation: rise 0.9s var(--out) both 0.35s; }
+  .opening .line + .line > span { animation-delay: 0.45s; }
+  .opening .stage-lede, .opening .actions { animation: appear 0.8s ease both 0.75s; }
+
+  .motion-toggle {
+    position: absolute;
+    right: calc(var(--gutter) - 0.75rem);
+    bottom: 0.15rem;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  @media (min-width: 72rem) { .motion-toggle { bottom: clamp(2.25rem, 6.4vh, 5rem); } }
+  .motion-toggle:hover { color: var(--text); }
+}
+
+@keyframes open {
+  from { clip-path: polygon(-60svh 0, -50svh 0, 0% 50%, -50svh 100%, -60svh 100%); }
+  to { clip-path: polygon(-60svh 0, 100% 0, calc(100% + 50svh) 50%, 100% 100%, -60svh 100%); }
+}
+
+@keyframes rise { from { transform: translateY(115%); } }
+@keyframes appear { from { opacity: 0; } }

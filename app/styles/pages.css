@@ -1,0 +1,79 @@
+/* everything that is not the home page */
+.page { padding-block: clamp(8rem, 16vw, 12rem) clamp(5rem, 10vw, 8rem); }
+.page-head { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-head .heading { animation: settle 0.9s var(--out) both; }
+}
+
+@keyframes settle { from { font-stretch: 75%; opacity: 0; } }
+
+/* blog index */
+.post-grid { display: grid; gap: 3.5rem 2.5rem; }
+@media (min-width: 48rem) { .post-grid { grid-template-columns: 1fr 1fr; } }
+
+.post-card { display: grid; gap: 1.5rem; align-content: start; }
+.post-card-cover { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.post-card h2 { margin-top: 0.6rem; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-stretch: 112%; line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; transition: color 0.2s; }
+.post-card p { margin-top: 0.75rem; max-width: 52ch; color: var(--muted); }
+.post-card:hover h2 { color: var(--cyan); }
+.post-card.is-plain { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); align-content: end; }
+@media (min-width: 48rem) { .post-grid .is-plain:first-child { grid-column: 1 / -1; } }
+
+/* one post */
+.post-page > article > *, .post-foot { max-width: 46rem; margin-inline: auto; }
+.post-page > article > .post-cover { position: relative; max-width: 68rem; margin-block: 0 clamp(2.5rem, 5vw, 4rem); }
+.post-page .page-head { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); justify-items: start; }
+.post-page .heading { font-size: clamp(1.85rem, 3.7vw, 3.25rem); }
+.post-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.post-foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+.prose { color: #d5e8ee; font-size: 1.125rem; line-height: 1.7; }
+.prose > *:first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin-bottom: 1.5rem; }
+.prose h2, .prose h3 { color: var(--text); font-stretch: 112%; line-height: 1.2; letter-spacing: -0.015em; }
+.prose h2 { margin: 3.25rem 0 1rem; font-size: 1.75rem; }
+.prose h3 { margin: 2.25rem 0 0.75rem; font-size: 1.3125rem; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li { margin-bottom: 0.5rem; }
+.prose li::marker { color: var(--cyan); }
+.prose strong { color: var(--text); }
+.prose .list-columns { columns: 2; column-gap: 2rem; }
+.prose .list-columns li { break-inside: avoid; }
+@media (min-width: 40rem) { .prose .list-columns { columns: 3; } }
+.prose a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose blockquote { margin: 0 0 1.5rem; color: var(--muted); font-size: 1.25rem; }
+.prose figure { margin: 2.5rem 0; }
+.prose figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.prose img { display: block; width: 100%; height: auto; }
+
+/* countdown: fixed-width digits so the numbers hold still as they tick */
+.timer-foot { margin-top: 3rem; }
+.countdown-label { margin-bottom: 1.5rem; color: var(--muted); font-size: 1.125rem; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.countdown-cell { display: grid; }
+.countdown-value { font-size: clamp(2.3rem, 9.5vw, 8rem); font-stretch: 110%; font-weight: 750; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.countdown-unit { margin-top: 0.5rem; color: var(--muted); }
+.countdown-local { margin-top: 2rem; color: var(--muted); }
+.countdown-live { color: var(--cyan); font-size: clamp(1.75rem, 5vw, 3.5rem); font-stretch: var(--wide); font-weight: 750; line-height: 1.05; }
+
+/* careers and not found: a scene behind the opening */
+.scene-page { position: relative; display: grid; align-items: end; min-height: min(100svh, 56rem); }
+.scene-page .shell { position: relative; padding-block: 9rem clamp(3.5rem, 8vw, 6rem); }
+.scene-page .lede { margin: 1.4rem 0 0; color: var(--text); }
+.scene-page .actions { margin-top: 2rem; }
+.scene-page .panel-shade {
+  background:
+    linear-gradient(0deg, var(--ground) 0%, rgb(6 26 34 / 0.9) 35%, rgb(6 26 34 / 0.62) 62%, transparent 88%),
+    linear-gradient(180deg, rgb(6 26 34 / 0.6), transparent 9rem);
+}
+.scene-page.is-short { min-height: 60svh; }
+
+.role-list { padding-block: clamp(3rem, 7vw, 6rem); }
+.role { display: grid; gap: 1.5rem 4rem; padding-block: 3rem; border-top: 1px solid var(--line); }
+.role h2 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-stretch: 118%; line-height: 1.1; letter-spacing: -0.02em; }
+.role-where { margin-top: 0.75rem; color: var(--muted); }
+.role-text { display: grid; gap: 1rem; justify-items: start; max-width: 40rem; color: var(--muted); }
+.role-text p:first-child { color: var(--text); font-size: 1.1875rem; }
+.role-text .action { margin-top: 0.75rem; }
+@media (min-width: 60rem) { .role { grid-template-columns: 1fr 1.5fr; } }

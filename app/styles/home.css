@@ -1,0 +1,121 @@
+/* roster: pairs of names set to the full measure. Each line widens as it
+   passes the middle of the screen, using the typeface's width axis. */
+.roster { overflow: clip; }
+
+.roster-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  list-style: none;
+  contain: layout;
+  font-size: clamp(1.75rem, 4vw, 3.9rem);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.roster-row li { transition: color 0.25s; }
+.roster-row li:hover { color: var(--cyan); }
+
+@media (max-width: 47.99rem) { .roster-row { flex-direction: column; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .roster-row {
+      animation: widen linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes widen {
+  0%, 100% { font-stretch: 62%; color: var(--edge); }
+  45%, 60% { font-stretch: 125%; color: var(--text); }
+}
+
+/* latest posts */
+.post-rows { padding: 0; list-style: none; }
+.post-rows li { border-top: 1px solid var(--line); }
+.post-rows li:last-child { border-bottom: 1px solid var(--line); }
+
+.post-row { display: grid; gap: 1.25rem; padding-block: 2rem; }
+.post-row-when { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; color: var(--muted); font-size: 0.9688rem; }
+
+.post-row h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  transition: color 0.2s;
+}
+
+.post-row p { max-width: 52ch; margin-top: 0.75rem; color: var(--muted); }
+.post-row:hover h3 { color: var(--cyan); }
+
+.post-row-cover { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.post-row-cover img, .post-card-cover img { object-fit: cover; transition: transform 0.9s var(--out); }
+.post-row:hover .post-row-cover img, .post-card:hover .post-card-cover img { transform: scale(1.05); }
+
+@media (min-width: 60rem) {
+  .post-row { grid-template-columns: 11rem 1fr 20rem; gap: 3rem; padding-block: 2.5rem; align-items: start; }
+  .post-row .post-row-when { flex-direction: column; padding-top: 0.35rem; }
+}
+
+/* Discord band: the brand bokeh at full strength, the only bright place on
+   the page. */
+.band { position: relative; overflow: hidden; background: #9fe3ea; color: var(--deep); }
+
+.band-image { object-fit: cover; opacity: 0.6; }
+.band-in { position: relative; display: grid; justify-items: start; gap: 1.25rem; padding-block: clamp(4.5rem, 9vw, 8rem); }
+.band p { max-width: 42ch; font-size: 1.1875rem; font-weight: 500; }
+.band .action { margin-top: 0.75rem; color: var(--text); }
+.band .action::before, .band .action::after { background: var(--deep); }
+.band :focus-visible { outline-color: var(--deep); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .band-image { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+
+@keyframes drift { from { transform: scale(1.35) translateX(-9%); } to { transform: scale(1.35) translateX(9%); } }
+
+/* contact */
+.contact-grid { display: grid; gap: 3rem; }
+@media (min-width: 60rem) { .contact-grid { grid-template-columns: 1fr 1.25fr; gap: 6rem; } }
+
+.contact-intro { display: grid; align-content: start; gap: 1.25rem; }
+.contact-intro a { text-decoration: underline; text-underline-offset: 0.2em; }
+.contact-intro a:hover { color: var(--cyan); }
+
+.pair { display: grid; gap: 0 1.5rem; }
+@media (min-width: 36rem) { .pair { grid-template-columns: 1fr 1fr; } }
+
+.field { display: grid; gap: 0.5rem; align-content: end; margin-bottom: 1.5rem; }
+.field label { font-weight: 600; }
+
+.field input, .field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+
+.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.form-error { margin-bottom: 1.5rem; padding: 0.9rem 1rem; border: 1px solid var(--danger); color: var(--danger); font-weight: 600; }
+.sent { display: grid; gap: 0.75rem; }
+.sent h3 { font-size: 1.9rem; font-stretch: var(--wide); line-height: 1.1; letter-spacing: -0.02em; }
+.sent p { color: var(--muted); }
