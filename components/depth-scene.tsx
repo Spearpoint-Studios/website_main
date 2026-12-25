@@ -128,7 +128,8 @@ export function DepthScene({ scene, dolly, isShown, priority = false }: DepthSce
         src={scene.image}
         alt={scene.alt}
         fill
-        sizes="100vw"
+        // On a tall screen the picture is as wide as its height demands.
+        sizes="max(100vw, 178vh)"
         priority={priority}
         loading={priority ? undefined : 'eager'}
         className="scene-image"
