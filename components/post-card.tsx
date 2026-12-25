@@ -1,35 +1,26 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ViewTransition } from 'react'
 import type { PostMeta } from '@/content/posts'
 import { formatPostDate } from '@/lib/post-date'
 
-type PostCardProps = {
-  meta: PostMeta
-  headingLevel?: 2 | 3
-}
-
-export function PostCard({ meta, headingLevel = 3 }: PostCardProps) {
-  const Heading = headingLevel === 2 ? 'h2' : 'h3'
-
+export function PostCard({ meta }: { meta: PostMeta }) {
   return (
-    <Link href={`/blog/${meta.slug}`} className="card post-card">
+    <Link href={`/blog/${meta.slug}`} className={meta.cover ? 'post-card' : 'post-card is-plain'}>
       {meta.cover ? (
-        <div className="post-card-cover">
-          <Image
-            src={meta.cover.src}
-            alt=""
-            fill
-            sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
-          />
-        </div>
+        <ViewTransition name={`cover-${meta.slug}`} share="morph" default="none">
+          <div className="post-card-cover">
+            <Image src={meta.cover.src} alt="" fill sizes="(min-width: 48rem) 50vw, 100vw" />
+          </div>
+        </ViewTransition>
       ) : null}
       <div className="post-card-body">
-        <span className="post-tag">{meta.tag}</span>
-        <Heading className="post-card-title">{meta.title}</Heading>
-        <time className="post-card-date" dateTime={meta.date}>
-          {formatPostDate(meta.date)}
-        </time>
-        <p className="post-card-excerpt">{meta.excerpt}</p>
+        <div className="post-row-when">
+          <span className="tag">{meta.tag}</span>
+          <time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
+        </div>
+        <h2>{meta.title}</h2>
+        <p>{meta.excerpt}</p>
       </div>
     </Link>
   )
