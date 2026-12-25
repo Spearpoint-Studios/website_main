@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { allPosts } from '@/content/posts'
+import { Action } from '@/components/action'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { PostCard } from '@/components/post-card'
@@ -27,45 +28,30 @@ export default function BlogPage() {
   return (
     <>
       <SiteHeader />
-      <main className="shell blog-page">
-        <p className="eyebrow">Devlog</p>
+      <main className="shell page">
         <div className="page-head">
-          <h1 className="page-title">What we are building</h1>
+          <h1 className="heading">What we are building</h1>
           <p className="lede">
-            Notes from the studio, written while the work is still in progress rather than
-            after it is finished.
+            Notes from the studio, written while the work is still in progress rather than after it
+            is finished.
           </p>
+          {posts.length === 0 ? (
+            <>
+              <p className="lede">
+                Nothing is posted yet. Until then, the day-to-day conversation happens in Discord,
+                and you are welcome to join it.
+              </p>
+              <div className="actions">
+                <Action href={site.discordUrl} look="spear">Join the Discord</Action>
+              </div>
+            </>
+          ) : null}
         </div>
-
-        {posts.length === 0 ? (
-          <div className="card empty-state">
-            <h2>Nothing posted yet</h2>
-            <p>
-              We would rather post when there is something real to show than fill this page on a
-              schedule. It updates the moment that changes, so it is worth a second look later.
-            </p>
-            <p>
-              In the meantime, the day-to-day conversation happens in Discord, and you are
-              welcome to join it.
-            </p>
-            <div className="empty-state-actions">
-              <a
-                className="button"
-                href={site.discordUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Join the Discord
-              </a>
-            </div>
-          </div>
-        ) : (
-          <div className="post-grid">
-            {posts.map((post) => (
-              <PostCard key={post.meta.slug} meta={post.meta} headingLevel={2} />
-            ))}
-          </div>
-        )}
+        <div className="post-grid">
+          {posts.map((post) => (
+            <PostCard key={post.meta.slug} meta={post.meta} />
+          ))}
+        </div>
       </main>
       <SiteFooter />
     </>
